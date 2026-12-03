@@ -1,12 +1,18 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { Dashboard } from './dashboard/dashboard';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, Dashboard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   protected readonly title = signal('dronemissieplanner');
+  muisovergezweefd1 = false;
+  muisovergezweefd2 = false;
+  muisovergezweefd3 = false;
+  muisovergezweefd4 = false;
+  muisovergezweefd5 = false;
 }
