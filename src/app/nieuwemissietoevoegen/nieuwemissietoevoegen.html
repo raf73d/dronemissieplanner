@@ -1,6 +1,9 @@
 <p>nieuwemissietoevoegen works!</p>
-<form>
-    <label>Naam: <input type="text"/></label>
-    <label>Locatie: <input type="text"></label>
+<form [formGroup]="missieForm" (ngSubmit)="omgaanMetToevoeging()">
+  <label>Naam: <input type="text" formControlName="naam"/></label><br /><br />
+  <label>Locatie: <input type="text" formControlName="locatie"/></label><br /><br />
+  <label>Prioriteit: <input type="text" formControlName="prioriteit"/></label><br /><br />
+  <button type="submit" [disabled]="!missieForm.valid">toevoegen</button>
 </form>
 
+<p>voorlopige controle: {{nummertoegevoegd}}</p>
