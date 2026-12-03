@@ -1,1 +1,13 @@
 <p>missiesoverzicht works!</p>
+@if (missies.length > 0) {
+  <ul>
+    @for (missie of missies; track $index) {
+      <li>
+        <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Er zijn nog geen missies toegevoegd.</p>
+}
