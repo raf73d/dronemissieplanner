@@ -12,7 +12,7 @@ export class Nieuwemissietoevoegen {
   missieForm = new FormGroup({
     naam:new FormControl('', Validators.required),
     locatie:new FormControl('', Validators.required),
-    prioriteit:new FormControl('', [Validators.required, Validators.pattern('^[0-9]*$')]),
+    prioriteit:new FormControl('', [Validators.required, Validators.pattern('^[1-5]$')]),
   })
 
   omgaanMetToevoeging(){
