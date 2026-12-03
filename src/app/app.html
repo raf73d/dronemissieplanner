@@ -1,5 +1,5 @@
 <a
-  routerLink="/"
+  routerLink="/dashboard"
   (mouseenter)="muisovergezweefd1 = true"
   (mouseleave)="muisovergezweefd1 = false"
   [style.font-weight]="muisovergezweefd1 ? 'bold' : 'normal'"
@@ -38,4 +38,4 @@
   >Filterfunctie</a
 >
 &nbsp; <br /><br />
-<app-dashboard></app-dashboard>
+<router-outlet></router-outlet>
