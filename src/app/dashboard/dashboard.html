@@ -1,6 +1,6 @@
 <h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld</h5>
 
-<ul>
+<ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'uitgesteld') {
       <li>
@@ -13,7 +13,7 @@
 
 <h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">onbehandeld</h5>
 
-<ul>
+<ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'onbehandeld') {
       <li>
@@ -26,7 +26,7 @@
 
 <h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig</h5>
 
-<ul>
+<ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'bezig') {
       <li>
@@ -39,7 +39,7 @@
 
 <h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">afgehandeld</h5>
 
-<ul>
+<ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'afgehandeld') {
       <li>

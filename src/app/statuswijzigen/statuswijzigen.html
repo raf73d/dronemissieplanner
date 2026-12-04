@@ -1,6 +1,6 @@
-<form [formGroup]="statusForm" (ngSubmit)="omgaanMetStatus()">
+<form class="modern-form" [formGroup]="statusForm" (ngSubmit)="omgaanMetStatus()">
   <label>id: <input type="number" formControlName="id" (change)="verandering()" /></label
-  ><br /><br />
+  >
   <label>status: </label>
   <select id="statusselect" formControlName="status">
     <option [ngValue]="null" disabled>-- Maak een keuze --</option>
@@ -8,7 +8,6 @@
       <option [ngValue]="optie.waarde">{{ optie.label }}</option>
     }
   </select>
-  <br /><br />
   <button class="btn" type="submit" [disabled]="!statusForm.valid">status wijzigen</button>
 </form>
 <br />

@@ -1,5 +1,5 @@
 @if (missies.length > 0) {
-  <ul>
+  <ul class="modern-list">
     @for (missie of missies; track $index) {
       <li><strong>{{missie.id}}: </strong>
         <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
