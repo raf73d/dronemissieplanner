@@ -13,12 +13,12 @@ export class Dashboard {
   
  
   zijnErMissiesMetStatus (status:string) : boolean{
-    return true;
     for (const missie of this.missies){
       if (missie.status == status) {
-        return false;
+        return true;
       }
-    }
+    } 
+    return false;
   }
 
 }
