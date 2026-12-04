@@ -21,27 +21,27 @@ export class Missieservice {
       return [];
     }
   }
-    missies : Missie[] =[];
+   // missies : Missie[] =[];
     storagemissies : Missie[] = this.laadmissies();
 
 
-  voegMissieToe(nieuweMissie:Missie){
+  /*voegMissieToe(nieuweMissie:Missie){
     this.missies.push(nieuweMissie)
-  }
+  }*/
 
   geefMissieMetId (id:number): Missie{
-    return this.missies[id]
+    return this.storagemissies[id] 
 
-  }
+  } 
 
 
 
   private bewaarMissies(): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.missies));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.storagemissies));
   }
 
   voegMissieToeInStorage(nieuweMissie: Missie): void {
-    this.missies.push(nieuweMissie);
+    this.storagemissies.push(nieuweMissie)
     this.bewaarMissies();
   }
 }

@@ -9,5 +9,5 @@ import { Missieservice } from '../missieservice';
 })
 export class Missiesoverzicht {
   private missieService = inject(Missieservice);
-  missies = this.missieService.missies;
+  missies = this.missieService.storagemissies;
 }

@@ -9,7 +9,7 @@ import { Missieservice } from '../missieservice';
 })
 export class Dashboard {
   private missieService = inject(Missieservice);
-  missies = this.missieService.missies;
+  missies = this.missieService.storagemissies;
   
  
   zijnErMissiesMetStatus (status:string) : boolean{

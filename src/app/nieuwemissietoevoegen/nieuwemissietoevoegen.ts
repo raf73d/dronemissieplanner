@@ -19,7 +19,7 @@ export class Nieuwemissietoevoegen {
  // missies: Missie[] = [];
   omgaanMetToevoeging(){
     if (this.missieForm.valid) {
-      const hoogsteId =this.missieService.missies.length;
+      const hoogsteId =this.missieService.storagemissies.length;
   this.nummertoegevoegd += 1;
  const nieuweMissie: Missie = {
       id: hoogsteId,
@@ -28,7 +28,8 @@ export class Nieuwemissietoevoegen {
       status: 'onbehandeld',
       prioriteit: Number(this.missieForm.value.prioriteit ?? 5)
     };
-    this.missieService.voegMissieToe(nieuweMissie);
+   // this.missieService.voegMissieToe(nieuweMissie);
+    this.missieService.voegMissieToeInStorage(nieuweMissie);
   this.missieForm.reset();
 }
 }

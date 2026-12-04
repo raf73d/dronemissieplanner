@@ -35,7 +35,7 @@ bekomenMissie : Missie | Missie = {
   })
   verandering(){
     
-       this.bekomenMissie = this.missieService.geefMissieMetId(Number(this.statusForm.value.id ?? 0));
+      this.bekomenMissie = this.missieService.geefMissieMetId(Number(this.statusForm.value.id ?? 0));
     
    
   }
