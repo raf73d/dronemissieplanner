@@ -1,4 +1,3 @@
-<p>statuswijzigen works!</p>
 <form [formGroup]="statusForm" (ngSubmit)="omgaanMetStatus()">
   <label>id: <input type="number" formControlName="id" (change)="verandering()" /></label
   ><br /><br />
@@ -10,7 +9,7 @@
     }
   </select>
   <br /><br />
-  <button type="submit" [disabled]="!statusForm.valid">status wijzigen</button>
+  <button class="btn" type="submit" [disabled]="!statusForm.valid">status wijzigen</button>
 </form>
 <br />
 <p>
