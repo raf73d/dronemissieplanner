@@ -10,4 +10,15 @@ import { Missieservice } from '../missieservice';
 export class Dashboard {
   private missieService = inject(Missieservice);
   missies = this.missieService.missies;
+  
+ 
+  zijnErMissiesMetStatus (status:string) : boolean{
+    return true;
+    for (const missie of this.missies){
+      if (missie.status == status) {
+        return false;
+      }
+    }
+  }
+
 }

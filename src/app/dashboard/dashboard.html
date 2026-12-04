@@ -1,60 +1,53 @@
 <p>dashboard works!</p>
 
-<h5>uitgesteld</h5>
-@if (missies.length > 0) {
-  <ul>
-    @for (missie of missies; track $index) {
-        @if (missie.status == 'uitgesteld'){
-      <li><strong>{{missie.id}}: </strong>
-        <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
-        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-      </li>}
-    }
-  </ul>
-} @else {
-  <p>Er zijn nog geen missies toegevoegd.</p>
-}
+<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld</h5>
 
-<h5>onbehandeld</h5>
-@if (missies.length > 0) {
-  <ul>
-    @for (missie of missies; track $index) {
-        @if (missie.status == 'onbehandeld'){
-      <li><strong>{{missie.id}}: </strong>
-        <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+<ul>
+  @for (missie of missies; track $index) {
+    @if (missie.status == 'uitgesteld') {
+      <li>
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-      </li>}
+      </li>
     }
-  </ul>
-} @else {
-  <p>Er zijn nog geen missies toegevoegd.</p>
-}
-<h5>bezig</h5>
-@if (missies.length > 0) {
-  <ul>
-    @for (missie of missies; track $index) {
-        @if (missie.status == 'bezig'){
-      <li><strong>{{missie.id}}: </strong>
-        <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
-        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-      </li>}
-    }
-  </ul>
-} @else {
-  <p>Er zijn nog geen missies toegevoegd.</p>
-}
-<h5>afgehandeld</h5>
-@if (missies.length > 0) {
-  <ul>
-    @for (missie of missies; track $index) {
-        @if (missie.status == 'afgehandeld'){
-      <li><strong>{{missie.id}}: </strong>
-        <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
-        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-      </li>}
-    }
-  </ul>
-} @else {
-  <p>Er zijn nog geen missies toegevoegd.</p>
-}
+  }
+</ul>
 
+<h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">onbehandeld</h5>
+
+<ul>
+  @for (missie of missies; track $index) {
+    @if (missie.status == 'onbehandeld') {
+      <li>
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+      </li>
+    }
+  }
+</ul>
+
+<h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig</h5>
+
+<ul>
+  @for (missie of missies; track $index) {
+    @if (missie.status == 'bezig') {
+      <li>
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+      </li>
+    }
+  }
+</ul>
+
+<h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">afgehandeld</h5>
+
+<ul>
+  @for (missie of missies; track $index) {
+    @if (missie.status == 'afgehandeld') {
+      <li>
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+      </li>
+    }
+  }
+</ul>
