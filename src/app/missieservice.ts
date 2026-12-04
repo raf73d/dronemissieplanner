@@ -13,4 +13,9 @@ export class Missieservice {
   voegMissieToe(nieuweMissie:Missie){
     this.missies.push(nieuweMissie)
   }
+
+  geefMissieMetId (id:number): Missie{
+    return this.missies[id]
+
+  }
 }

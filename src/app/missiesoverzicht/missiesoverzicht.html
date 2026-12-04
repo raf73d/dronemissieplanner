@@ -2,7 +2,7 @@
 @if (missies.length > 0) {
   <ul>
     @for (missie of missies; track $index) {
-      <li>
+      <li><strong>{{missie.id}}: </strong>
         <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
       </li>

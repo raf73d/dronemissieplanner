@@ -1,9 +1,50 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Missieservice } from '../missieservice';
+import { Missie } from '../missie';
+
+interface StatusOptie {
+  waarde: 'onbehandeld' | 'bezig' | 'afgehandeld' | 'uitgesteld';
+  label: string;
+}
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-statuswijzigen',
   styleUrl: './statuswijzigen.css',
   templateUrl: './statuswijzigen.html',
 })
-export class Statuswijzigen {}
+export class Statuswijzigen {
+private missieService = inject(Missieservice);
+bekomenMissie : Missie | Missie = {
+      id: 999,
+      naam: 'onbekend',
+      locatie: 'onbekend',
+      status: 'onbekend',
+      prioriteit: Number(99)
+    };;
+
+  omgaanMetStatus(){
+    this.bekomenMissie.status = this.statusForm.value.status ?? "onbekend" ;
+  }
+
+   statusForm = new FormGroup({
+    id:new FormControl('', Validators.required),
+    status: new FormControl<string | null>(null, Validators.required)
+    
+  })
+  verandering(){
+    
+       this.bekomenMissie = this.missieService.geefMissieMetId(Number(this.statusForm.value.id ?? 0));
+    
+   
+  }
+
+  statusOpties: StatusOptie[] = [
+    { waarde: 'onbehandeld', label: 'Onbehandeld' },
+    { waarde: 'bezig', label: 'Bezig' },
+    { waarde: 'afgehandeld', label: 'Afgehandeld' },
+    { waarde: 'uitgesteld', label: 'Uitgesteld' }
+  ];
+}
+

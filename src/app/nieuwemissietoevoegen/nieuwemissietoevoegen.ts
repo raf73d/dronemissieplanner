@@ -19,8 +19,10 @@ export class Nieuwemissietoevoegen {
  // missies: Missie[] = [];
   omgaanMetToevoeging(){
     if (this.missieForm.valid) {
+      const hoogsteId =this.missieService.missies.length;
   this.nummertoegevoegd += 1;
  const nieuweMissie: Missie = {
+      id: hoogsteId,
       naam: this.missieForm.value.naam ?? '',
       locatie: this.missieForm.value.locatie ?? '',
       status: 'onbehandeld',

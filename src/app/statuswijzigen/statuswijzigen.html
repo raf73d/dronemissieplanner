@@ -1,1 +1,21 @@
 <p>statuswijzigen works!</p>
+<form [formGroup]="statusForm" (ngSubmit)="omgaanMetStatus()">
+  <label>id: <input type="number" formControlName="id" (change)="verandering()" /></label
+  ><br /><br />
+  <label>status: </label>
+  <select id="statusselect" formControlName="status">
+    <option [ngValue]="null" disabled>-- Maak een keuze --</option>
+    @for (optie of statusOpties; track optie.waarde) {
+      <option [ngValue]="optie.waarde">{{ optie.label }}</option>
+    }
+  </select>
+  <br /><br />
+  <button type="submit" [disabled]="!statusForm.valid">status wijzigen</button>
+</form>
+<br />
+<p>
+  @if (bekomenMissie.id != 999) {
+    <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }}</strong> /status:
+    {{ bekomenMissie.status }}
+  }
+</p>
