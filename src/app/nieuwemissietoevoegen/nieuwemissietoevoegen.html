@@ -2,7 +2,7 @@
   <label>Naam: <input type="text" formControlName="naam"/></label><br /><br />
   <label>Locatie: <input type="text" formControlName="locatie"/></label><br /><br />
   <label>Prioriteit: <input type="number" formControlName="prioriteit"/></label><br /><br />
-  <button type="submit" [disabled]="!missieForm.valid">toevoegen</button>
+  <button class="btn" type="submit" [disabled]="!missieForm.valid">toevoegen</button>
 </form>
 
 <p>voorlopige controle: {{nummertoegevoegd}}</p>
