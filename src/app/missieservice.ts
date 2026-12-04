@@ -44,4 +44,11 @@ export class Missieservice {
     this.storagemissies.push(nieuweMissie)
     this.bewaarMissies();
   }
+
+  updateStatus(id: number, status: string) {
+    const juisteMissie = this.storagemissies.find((missie) =>missie.id === id)
+    if (juisteMissie) juisteMissie.status = status
+    this.bewaarMissies();
+  }
+
 }

@@ -11,9 +11,9 @@
   <button class="btn" type="submit" [disabled]="!statusForm.valid">status wijzigen</button>
 </form>
 <br />
-<p>
-  @if (bekomenMissie.id != 999) {
+@if (bekomenMissie.id != 999) {
+<ul class="modern-list"><li>
     <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }}</strong> /status:
     {{ bekomenMissie.status }}
-  }
-</p>
+  </li>
+</ul>}

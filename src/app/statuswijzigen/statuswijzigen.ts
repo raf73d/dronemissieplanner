@@ -26,6 +26,8 @@ bekomenMissie : Missie | Missie = {
 
   omgaanMetStatus(){
     this.bekomenMissie.status = this.statusForm.value.status ?? "onbekend" ;
+    this.missieService.updateStatus(this.bekomenMissie.id, this.bekomenMissie.status);
+
   }
 
    statusForm = new FormGroup({

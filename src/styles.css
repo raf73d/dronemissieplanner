@@ -175,7 +175,9 @@ h5::before {
   background: var(--primary);
   display: inline-block;
 }
-
+h5[hidden] {
+  display: none;
+}
 a {
   color: var(--primary);
   font-weight: 500;
