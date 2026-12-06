@@ -56,4 +56,8 @@ export class Missieservice {
     this.storagemissies = [];
   }
 
+  getLengte():number{
+   return this.storagemissies.length;
+  }
+
 }

@@ -31,7 +31,7 @@ bekomenMissie : Missie | Missie = {
   }
 
    statusForm = new FormGroup({
-    id:new FormControl('', Validators.required),
+    id:new FormControl('', [Validators.required,Validators.min(0),Validators.max(this.missieService.getLengte()-1)]),
     status: new FormControl<string | null>(null, Validators.required)
     
   })
