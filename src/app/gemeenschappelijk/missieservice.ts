@@ -53,6 +53,7 @@ export class Missieservice {
 
   clearAlles(){
     localStorage.removeItem(STORAGE_KEY);
+    this.storagemissies = [];
   }
 
 }

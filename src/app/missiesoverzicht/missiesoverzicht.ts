@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 @Component({
@@ -7,7 +7,15 @@ import { Missieservice } from '../gemeenschappelijk/missieservice';
   styleUrl: './missiesoverzicht.css',
   templateUrl: './missiesoverzicht.html',
 })
-export class Missiesoverzicht {
+export class Missiesoverzicht implements OnInit{
   private missieService = inject(Missieservice);
-  missies = this.missieService.storagemissies;
+ // missies = this.missieService.storagemissies;
+  missies: Missie[] = [];
+  ngOnInit(): void {
+    this.missies = this.missieService.laadmissies();
+  }
+  clearactivatie() {
+   this.missieService.clearAlles();
+   this.missieService.storagemissies = [];
+}
 }
