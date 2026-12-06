@@ -1,4 +1,4 @@
-<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld: {{aantalMissies('uitgesteld')}}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -11,7 +11,7 @@
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">onbehandeld</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">onbehandeld: {{aantalMissies('onbehandeld')}}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -24,7 +24,7 @@
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig: {{aantalMissies('bezig')}}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -37,7 +37,7 @@
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">afgehandeld</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">afgehandeld: {{aantalMissies('afgehandeld')}}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {

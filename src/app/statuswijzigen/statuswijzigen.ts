@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Missieservice } from '../missieservice';
-import { Missie } from '../missie';
+import { Missieservice } from '../gemeenschappelijk/missieservice';
+import { Missie } from '../gemeenschappelijk/missie';
 
 interface StatusOptie {
   waarde: 'onbehandeld' | 'bezig' | 'afgehandeld' | 'uitgesteld';

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Missie } from '../missie';
-import { Missieservice } from '../missieservice';
+import { Missie } from '../gemeenschappelijk/missie';
+import { Missieservice } from '../gemeenschappelijk/missieservice';
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-nieuwemissietoevoegen',

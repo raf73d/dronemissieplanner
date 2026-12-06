@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { Missie } from '../missie';
-import { Missieservice } from '../missieservice';
+import { Missie } from '../gemeenschappelijk/missie';
+import { Missieservice } from '../gemeenschappelijk/missieservice';
 @Component({
   imports: [],
   selector: 'app-missiesoverzicht',

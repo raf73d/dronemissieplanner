@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { Missieservice } from '../missieservice';
+import { Component, inject, signal } from '@angular/core';
+import { Missieservice } from '../gemeenschappelijk/missieservice';
 
 @Component({
   imports: [],
@@ -10,15 +10,18 @@ import { Missieservice } from '../missieservice';
 export class Dashboard {
   private missieService = inject(Missieservice);
   missies = this.missieService.storagemissies;
-  
- 
-  zijnErMissiesMetStatus (status:string) : boolean{
-    for (const missie of this.missies){
+
+
+  zijnErMissiesMetStatus(status: string): boolean {
+    for (const missie of this.missies) {
       if (missie.status == status) {
         return true;
       }
-    } 
+    }
     return false;
+  }
+  aantalMissies(status:string) :number {
+    return this.missies.filter (missie => missie.status===status).length;
   }
 
 }
