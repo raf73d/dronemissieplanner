@@ -8,6 +8,7 @@ import { Missieservice } from '../gemeenschappelijk/missieservice';
   templateUrl: './missiesoverzicht.html',
 })
 export class Missiesoverzicht implements OnInit{
+  constructor(private cdr: ChangeDetectorRef) {}
   private missieService = inject(Missieservice);
  // missies = this.missieService.storagemissies;
   missies: Missie[] = [];
@@ -17,5 +18,7 @@ export class Missiesoverzicht implements OnInit{
   clearactivatie() {
    this.missieService.clearAlles();
    this.missieService.storagemissies = [];
+   this.missies = [];
+  this.cdr.detectChanges();
 }
 }
