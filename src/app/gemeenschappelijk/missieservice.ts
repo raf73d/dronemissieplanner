@@ -51,4 +51,8 @@ export class Missieservice {
     this.bewaarMissies();
   }
 
+  clearAlles(){
+    localStorage.removeItem(STORAGE_KEY);
+  }
+
 }
