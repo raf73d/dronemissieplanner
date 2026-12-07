@@ -1,9 +1,9 @@
-<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld: {{aantalMissies('uitgesteld')}}</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld: {{aantalMissies('uitgesteld')}}{{test}}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'uitgesteld') {
-      <li>
+      <li (mouseenter)="muisenteractie()" (mouseleave)="muisleaveactie()">
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
       </li>

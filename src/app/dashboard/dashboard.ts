@@ -23,5 +23,9 @@ export class Dashboard {
   aantalMissies(status:string) :number {
     return this.missies.filter (missie => missie.status===status).length;
   }
-
+  test = "";
+  muisenteractie(){
+    this.test = ".";
+  }
+  muisleaveactie(){this.test=""}
 }
