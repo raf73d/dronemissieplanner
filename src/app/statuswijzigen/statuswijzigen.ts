@@ -19,9 +19,13 @@ private missieService = inject(Missieservice);
 bekomenMissie : Missie | Missie = {
       id: 999,
       naam: 'onbekend',
+      drone: 'onbekend',
       locatie: 'onbekend',
       status: 'onbekend',
-      prioriteit: Number(99)
+      prioriteit: Number(99),
+      aanmaakMissie:new Date('9999-12-07T10:00:00'),
+      startMissie: new Date('9999-12-07T10:00:00'),
+      stopMissie:  new Date('9999-12-07T10:00:00')
     };;
 
   omgaanMetStatus(){
@@ -35,6 +39,8 @@ bekomenMissie : Missie | Missie = {
     status: new FormControl<string | null>(null, Validators.required)
     
   })
+
+  //
   verandering(){
     
       this.bekomenMissie = this.missieService.geefMissieMetId(Number(this.statusForm.value.id ?? 0));

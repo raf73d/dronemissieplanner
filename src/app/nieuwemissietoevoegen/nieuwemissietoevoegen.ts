@@ -30,12 +30,16 @@ export class Nieuwemissietoevoegen {
       const hoogsteId =this.missieService.storagemissies.length;
   this.nummertoegevoegd += 1;
  const nieuweMissie: Missie = {
-      id: hoogsteId,
-      naam: this.missieForm.value.naam ?? '',
-      locatie: this.missieForm.value.locatie ?? '',
-      status: 'onbehandeld',
-      prioriteit: Number(this.missieForm.value.prioriteit ?? 5)
-    };
+   id: hoogsteId,
+   naam: this.missieForm.value.naam ?? '',
+   locatie: this.missieForm.value.locatie ?? '',
+   status: 'onbehandeld',
+   prioriteit: Number(this.missieForm.value.prioriteit ?? 5),
+   drone: '',
+   aanmaakMissie: new Date(Date.now()),
+   startMissie: new Date('9999-12-07T10:00:00'),
+   stopMissie: new Date('9999-12-07T10:00:00')
+ };
     
    // this.missieService.voegMissieToe(nieuweMissie);
     this.missieService.voegMissieToeInStorage(nieuweMissie);
@@ -51,4 +55,8 @@ export class Nieuwemissietoevoegen {
   ];
 }
 
+
+function newDate(now: () => number): Date {
+  throw new Error('Function not implemented.');
+}
 
