@@ -1,4 +1,6 @@
-<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">uitgesteld: {{aantalMissies('uitgesteld')}}{{test}}</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">
+  uitgesteld: {{ aantalMissies('uitgesteld') }}{{ test }}
+</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -6,12 +8,15 @@
       <li (mouseenter)="muisenteractie()" (mouseleave)="muisleaveactie()">
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+        <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span>
       </li>
     }
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">onbehandeld: {{aantalMissies('onbehandeld')}}</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('onbehandeld')">
+  onbehandeld: {{ aantalMissies('onbehandeld') }}
+</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -19,12 +24,13 @@
       <li>
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+        <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span>
       </li>
     }
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig: {{aantalMissies('bezig')}}</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('bezig')">bezig: {{ aantalMissies('bezig') }}</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -32,12 +38,16 @@
       <li>
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+        <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span
+        ><span> StartDatum: {{ missie.startMissie | date: 'dd-MM-yyyy HH:mm' }}</span>
       </li>
     }
   }
 </ul>
 
-<h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">afgehandeld: {{aantalMissies('afgehandeld')}}</h5>
+<h5 [hidden]="!zijnErMissiesMetStatus('afgehandeld')">
+  afgehandeld: {{ aantalMissies('afgehandeld') }}
+</h5>
 
 <ul class="modern-list">
   @for (missie of missies; track $index) {
@@ -45,7 +55,7 @@
       <li>
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-        <span>Tijdsduur missie: {{berekenTijdsduur(missie.startMissie,missie.stopMissie)}}</span>
+        <span>Tijdsduur missie: {{ berekenTijdsduur(missie.startMissie, missie.stopMissie) }}</span>
       </li>
     }
   }

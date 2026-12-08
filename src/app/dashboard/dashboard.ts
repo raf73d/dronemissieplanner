@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
