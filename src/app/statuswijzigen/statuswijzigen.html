@@ -14,7 +14,8 @@
 <br />
 @if (bekomenMissie.id != 999) {
 <ul class="modern-list"><li>
-    <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }} / {{bekomenMissie.locatie}}</strong> / status:
+    <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }}  — {{bekomenMissie.locatie}}</strong> <small>met {{bekomenMissie.drone}}</small>/ status:
     {{ bekomenMissie.status }}
   </li>
+  <li>{{dubbelgebruikboodschap}}</li>
 </ul>}
