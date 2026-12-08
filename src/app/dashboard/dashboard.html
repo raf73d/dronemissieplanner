@@ -45,6 +45,7 @@
       <li>
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+        <span>Tijdsduur missie: {{berekenTijdsduur(missie.startMissie,missie.stopMissie)}}</span>
       </li>
     }
   }

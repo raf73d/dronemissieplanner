@@ -28,4 +28,23 @@ export class Dashboard {
     this.test = ".";
   }
   muisleaveactie(){this.test=""}
+
+  berekenTijdsduur(start: Date | string, einde: Date | string): string {
+  const startMs = new Date(start).getTime();
+  const eindeMs = new Date(einde).getTime();
+
+  if (Number.isNaN(startMs) || Number.isNaN(eindeMs)) {
+    return 'Ongeldige datum';
+  }
+
+  const verschilMs = Math.max(0, eindeMs - startMs);
+
+  const totaalSeconden = Math.floor(verschilMs / 1000);
+  const dagen = Math.floor(totaalSeconden / 86400);
+  const uren = Math.floor((totaalSeconden % 86400) / 3600);
+  const minuten = Math.floor((totaalSeconden % 3600) / 60);
+  const seconden = totaalSeconden % 60;
+
+  return `${dagen}d ${uren}u ${minuten}m ${seconden}s`;
+}
 }
