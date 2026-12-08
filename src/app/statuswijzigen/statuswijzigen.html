@@ -17,5 +17,6 @@
     <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }}  — {{bekomenMissie.locatie}}</strong> <small>met {{bekomenMissie.drone}}</small>/ status:
     {{ bekomenMissie.status }}
   </li>
-  <li>{{dubbelgebruikboodschap}}</li>
+  @if (dubbelgebruikboodschap){
+  <li id="fout">{{dubbelgebruikboodschap}}</li>}
 </ul>}

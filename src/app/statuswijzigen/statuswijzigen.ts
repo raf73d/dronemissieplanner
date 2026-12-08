@@ -15,6 +15,7 @@ interface StatusOptie {
   templateUrl: './statuswijzigen.html',
 })
 export class Statuswijzigen {
+  dubbelgebruikboodschap ="";
   private missieService = inject(Missieservice);
   bekomenMissie: Missie | Missie = {
     id: 999,
@@ -27,14 +28,36 @@ export class Statuswijzigen {
     startMissie: new Date('9999-12-07T10:00:00'),
     stopMissie: new Date('9999-12-07T10:00:00')
   };
+    alleMissies = this.missieService.laadmissies();
+    
+ omgaanMetStatus() {
+  const nieuweStatus = this.statusForm.value.status;
 
-
-  omgaanMetStatus() {
-    this.bekomenMissie.status = this.statusForm.value.status ?? "onbekend";
-    this.missieService.updateStatus(this.bekomenMissie.id, this.bekomenMissie.status);
-  this.statusForm.controls.status.reset(null);
-
+  if (!this.bekomenMissie || !nieuweStatus) {
+    return;
   }
+
+  this.dubbelgebruikboodschap = '';
+
+  if (nieuweStatus === 'bezig') {
+    const alleMissies = this.missieService.laadmissies();
+    const alActieveDroneMissie = alleMissies.find(
+      (missie) =>
+        missie.id !== this.bekomenMissie.id &&
+        missie.status === 'bezig' &&
+        missie.drone === this.bekomenMissie.drone
+    );
+
+    if (alActieveDroneMissie) {
+      this.dubbelgebruikboodschap = '🚫drone is al in gebruik! status blijft ongewijzigd.';
+      return;
+    }
+  }
+
+  this.bekomenMissie.status = nieuweStatus;
+  this.missieService.updateStatus(this.bekomenMissie.id, nieuweStatus);
+  this.statusForm.controls.status.reset(null);
+}
 
   statusForm = new FormGroup({
     id: new FormControl('', [Validators.required, Validators.min(0), Validators.max(this.missieService.getLengte() - 1)]),
@@ -44,6 +67,7 @@ export class Statuswijzigen {
 statusOpties: StatusOptie[] = [];
   //
   verandering() {
+    this.dubbelgebruikboodschap='';
   const id = Number(this.statusForm.value.id ?? 0);
   this.bekomenMissie = this.missieService.geefMissieMetId(id);
 

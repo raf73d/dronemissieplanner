@@ -60,6 +60,11 @@ ul.modern-list li:hover {
   border-color: var(--primary);
 }
 
+ul.modern-list li#fout {
+
+  list-style: none;
+}
+
 /* ===== 2. MODERNE KNOPPEN ===== */
 .btn {
   display: inline-flex;
