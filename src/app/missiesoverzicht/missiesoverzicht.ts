@@ -1,8 +1,10 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
+import { DatePipe } from '@angular/common';
+
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-missiesoverzicht',
   styleUrl: './missiesoverzicht.css',
   templateUrl: './missiesoverzicht.html',

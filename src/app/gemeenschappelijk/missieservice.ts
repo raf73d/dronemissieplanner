@@ -47,7 +47,18 @@ export class Missieservice {
 
   updateStatus(id: number, status: string) {
     const juisteMissie = this.storagemissies.find((missie) =>missie.id === id)
-    if (juisteMissie) juisteMissie.status = status
+    if (juisteMissie) {
+      juisteMissie.status = status;
+      switch(status){
+        case 'bezig' : {
+          juisteMissie.startMissie = new Date(Date.now()); break;
+        }
+        case 'afgehandeld' : {
+          juisteMissie.stopMissie = new Date(Date.now()); break;
+        }
+        default :{break;}
+      }
+    }
     this.bewaarMissies();
   }
 
