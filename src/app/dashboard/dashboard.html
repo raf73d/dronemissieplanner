@@ -6,7 +6,7 @@
   @for (missie of missies; track $index) {
     @if (missie.status == 'uitgesteld') {
       <li (mouseenter)="muisenteractie()" (mouseleave)="muisleaveactie()">
-        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span>
       </li>
@@ -22,7 +22,7 @@
   @for (missie of missies; track $index) {
     @if (missie.status == 'onbehandeld') {
       <li>
-        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span>
       </li>
@@ -36,7 +36,7 @@
   @for (missie of missies; track $index) {
     @if (missie.status == 'bezig') {
       <li>
-        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span
         ><span> StartDatum: {{ missie.startMissie | date: 'dd-MM-yyyy HH:mm' }}</span>
@@ -53,7 +53,7 @@
   @for (missie of missies; track $index) {
     @if (missie.status == 'afgehandeld') {
       <li>
-        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Tijdsduur missie: {{ berekenTijdsduur(missie.startMissie, missie.stopMissie) }}</span>
       </li>

@@ -3,7 +3,7 @@
   <ul class="modern-list">
     @for (missie of missies; track $index) {
       <li>
-        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }}
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small> met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         @switch (missie.status) {
           @case ('onbehandeld') {
