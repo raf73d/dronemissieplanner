@@ -4,6 +4,8 @@ import { Missiesoverzicht } from './missiesoverzicht/missiesoverzicht';
 import { Nieuwemissietoevoegen } from './nieuwemissietoevoegen/nieuwemissietoevoegen';
 import { Statuswijzigen } from './statuswijzigen/statuswijzigen';
 import { Filterfunctie } from './filterfunctie/filterfunctie';
+import { Dronespecificaties } from './dronespecificaties/dronespecificaties';
+import { Filebehandeling } from './filebehandeling/filebehandeling';
 
 export const routes: Routes = [
      {
@@ -27,9 +29,19 @@ export const routes: Routes = [
         title: 'Status wijzigen',
         component: Statuswijzigen,
     },
-    {
+     {
+        path: 'dronespecificaties',
+        title: 'Dronespecificaties',
+        component: Dronespecificaties,
+    },
+      {
         path: 'filterfunctie',
         title: 'Filterfunctie',
         component: Filterfunctie,
+    },
+    {
+        path: 'filebehandeling',
+        title: 'Filebehandeling',
+        component: Filebehandeling,
     },
 ];

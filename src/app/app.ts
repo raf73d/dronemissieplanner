@@ -18,5 +18,6 @@ export class App {
   muisovergezweefd3 = false;
   muisovergezweefd4 = false;
   muisovergezweefd5 = false;
-
+  muisovergezweefd6 = false;
+  muisovergezweefd7=false;
 }

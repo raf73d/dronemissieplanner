@@ -29,13 +29,28 @@
   [style.font-weight]="muisovergezweefd4 ? 'bold' : 'normal'"
   >Status wijzigen</a
 >
+
 &nbsp;
 <a
-  routerLink="/filterfunctie"
+  routerLink="/dronespecificaties"
   (mouseenter)="muisovergezweefd5 = true"
   (mouseleave)="muisovergezweefd5 = false"
   [style.font-weight]="muisovergezweefd5 ? 'bold' : 'normal'"
-  >Filterfunctie</a
+  >Dronespecificaties</a
 >
-&nbsp; <br /><br />
+ &nbsp;
+<a
+  routerLink="/filterfunctie"
+  (mouseenter)="muisovergezweefd6 = true"
+  (mouseleave)="muisovergezweefd6 = false"
+  [style.font-weight]="muisovergezweefd6 ? 'bold' : 'normal'"
+  >Filterfunctie</a>
+  &nbsp;
+<a
+  routerLink="/filebehandeling"
+  (mouseenter)="muisovergezweefd7 = true"
+  (mouseleave)="muisovergezweefd7 = false"
+  [style.font-weight]="muisovergezweefd7 ? 'bold' : 'normal'"
+  >Filebehandeling</a>
+<br /><br />
 <router-outlet></router-outlet>

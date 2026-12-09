@@ -2,11 +2,9 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { Missie } from '../gemeenschappelijk/missie';
+import { StatusOptie } from '../gemeenschappelijk/status-optie';
 
-interface StatusOptie {
-  waarde: 'onbehandeld' | 'bezig' | 'afgehandeld' | 'uitgesteld';
-  label: string;
-}
+
 
 @Component({
   imports: [ReactiveFormsModule],

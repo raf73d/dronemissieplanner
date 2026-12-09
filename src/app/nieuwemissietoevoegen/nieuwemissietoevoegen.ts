@@ -2,16 +2,12 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
+import { PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
+import { DroneOptie } from '../gemeenschappelijk/drone-optie';
 
-interface PrioriteitsOptie {
-  waarde: 1 | 2 | 3 | 4 | 5;
-  label: string;
-}
 
-interface DroneOptie {
-  waarde: 'drone1' | 'drone2' | 'drone3' | 'drone4' | 'drone5' | 'drone6' | 'drone7';
-  label: string;
-}
+
+
 
 @Component({
   imports: [ReactiveFormsModule],
