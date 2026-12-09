@@ -60,3 +60,21 @@
     }
   }
 </ul>
+
+<h5 [hidden]="!zijnErMissiesMetStatus('incidentonderzoek')">
+  incidentonderzoek: {{ aantalMissies('incidentonderzoek') }}
+</h5>
+
+<ul class="modern-list">
+  @for (missie of missies; track $index) {
+    @if (missie.status == 'incidentonderzoek') {
+      <li>
+        <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
+        <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
+        <span>Aanmaakdatum: {{missie.aanmaakMissie}}</span>
+        <span>Startdatum: {{missie.startMissie}}</span>
+      </li>
+    }
+  }
+</ul>
+
