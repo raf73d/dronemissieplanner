@@ -65,6 +65,14 @@ ul.modern-list li#fout {
   list-style: none;
 }
 
+#afgehandeldelijn {
+  background-color: #64748b;
+}
+
+#incidentlijn {
+  background-color: red
+}
+
 /* ===== 2. MODERNE KNOPPEN ===== */
 .btn {
   display: inline-flex;

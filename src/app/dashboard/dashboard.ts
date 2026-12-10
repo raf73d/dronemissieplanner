@@ -14,12 +14,15 @@ export class Dashboard implements OnInit{
 bepaalAchterGrondKleur(missie : Missie) : string{
   const verstrekenTijd = this.missieService.geefVerstrekenTijdMissieMetStatusBezig(missie.id);
   if (verstrekenTijd >= 2700000) {
-    return '#f8d7da'; // overschreden / hoog
+    return '#e03644'; // overschreden / hoog
   }
   if (verstrekenTijd >= 1800000) {
     return '#fff3cd'; // bijna aan limiet / waarschuwing
   }
-  return '#d1e7dd'; // normaal
+   if (verstrekenTijd >= 900000) {
+    return '#c1c1c2'; 
+  }
+  return '#07f78b'; // normaal
 }
   ngOnInit(): void {
     this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);

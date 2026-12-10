@@ -52,7 +52,7 @@
 <ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'afgehandeld') {
-      <li>
+      <li id="afgehandeldelijn">
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Tijdsduur missie: {{ berekenTijdsduur(missie.startMissie, missie.stopMissie) }}</span>
@@ -68,7 +68,7 @@
 <ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'incidentonderzoek') {
-      <li>
+      <li id="incidentlijn">
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Aanmaakdatum: {{missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm'}}</span>
