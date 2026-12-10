@@ -1,7 +1,9 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { DatePipe, NgStyle } from '@angular/common';
 import { Missie } from '../gemeenschappelijk/missie';
+import { interval } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [DatePipe, NgStyle],
@@ -10,6 +12,10 @@ import { Missie } from '../gemeenschappelijk/missie';
   templateUrl: './dashboard.html',
 })
 export class Dashboard implements OnInit{
+  private readonly destroyRef = inject(DestroyRef);
+
+  // 5 minuten = 5 * 60 * 1000 = 600.000 ms
+  private readonly reloadIntervalMs = 5 * 60 * 1000;
  
 bepaalAchterGrondKleur(missie : Missie) : string{
   const verstrekenTijd = this.missieService.geefVerstrekenTijdMissieMetStatusBezig(missie.id);
@@ -26,6 +32,11 @@ bepaalAchterGrondKleur(missie : Missie) : string{
 }
   ngOnInit(): void {
     this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+    interval(this.reloadIntervalMs)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        window.location.reload();
+      });
   }
   private missieService = inject(Missieservice);
   missies = this.missieService.storagemissies;
