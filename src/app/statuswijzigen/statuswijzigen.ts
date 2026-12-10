@@ -98,6 +98,13 @@ statusOpties: StatusOptie[] = [];
       ];
       break;
 
+      case 'incidentonderzoek':
+      this.statusOpties = [
+        { waarde: 'afgehandeld', label: 'Afgehandeld' }
+      
+      ];
+      break;
+
     default:
       this.statusOpties = [];
       break;
