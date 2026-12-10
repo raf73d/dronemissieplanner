@@ -49,6 +49,24 @@ export class Missieservice {
     });
   }
 
+  geefVerstrekenTijdMissieMetStatusBezig(id: number): number {
+  const missie = this.geefMissiesMetStatusBezig().find((m) => m.id === id);
+  if (!missie || !missie.startMissie) {
+    return 0;
+  }
+
+  const startMs =
+    missie.startMissie instanceof Date
+      ? missie.startMissie.getTime()
+      : Date.parse(missie.startMissie);
+
+  if (Number.isNaN(startMs)) {
+    return 0;
+  }
+
+  return Math.max(0, Date.now() - startMs);
+}
+
   pasMissiesAanMetOverschredenTijdsduur (limietTijd: number){
     this.geefMissieMetStatusBezigEnTijdsduurOverschreden(limietTijd)
     .forEach(missie => missie.status = 'incidentonderzoek');

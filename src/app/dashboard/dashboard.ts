@@ -1,14 +1,26 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgStyle } from '@angular/common';
+import { Missie } from '../gemeenschappelijk/missie';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, NgStyle],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
 export class Dashboard implements OnInit{
+ 
+bepaalAchterGrondKleur(missie : Missie) : string{
+  const verstrekenTijd = this.missieService.geefVerstrekenTijdMissieMetStatusBezig(missie.id);
+  if (verstrekenTijd >= 2700000) {
+    return '#f8d7da'; // overschreden / hoog
+  }
+  if (verstrekenTijd >= 1800000) {
+    return '#fff3cd'; // bijna aan limiet / waarschuwing
+  }
+  return '#d1e7dd'; // normaal
+}
   ngOnInit(): void {
     this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
   }

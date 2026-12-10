@@ -35,7 +35,7 @@
 <ul class="modern-list">
   @for (missie of missies; track $index) {
     @if (missie.status == 'bezig') {
-      <li>
+      <li [ngStyle]="{ 'background-color': bepaalAchterGrondKleur(missie) }">
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
         <span>Aanmaakdatum: {{ missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm' }} </span
