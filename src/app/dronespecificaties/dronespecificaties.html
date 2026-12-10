@@ -1,1 +1,18 @@
 <p>dronespecificaties dient nog uitgewerkt te worden.</p>
+<br><br>
+<form class="modern-form" [formGroup]="droneForm">
+    <label>Drone: </label>
+   <select id="droneselectfromdroneform" formControlName="drone">
+    <option [ngValue]="null" disabled>-- Maak een keuze --</option>
+    @for (optie of droneOpties; track optie.waarde) {
+      <option [ngValue]="optie.waarde">{{ optie.label }}</option>
+    }
+  </select>
+     <button class="btn" type="submit" [disabled]="!droneForm.valid" (click)="omgaanMetDroneAanpassing()">selecteren</button>
+</form>
+<br>
+@if (zichtbaarheid){
+<ul class="modern-list">
+    <li>duurtijd batterij: @if(bekomendrone){{{bekomendrone.duurtijd_batterij}}} min.</li>
+    <li>actief: @if(bekomendrone){{{bekomendrone.actief}}}</li>
+</ul> }
