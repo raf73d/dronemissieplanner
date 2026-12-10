@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
@@ -15,7 +15,10 @@ import { DroneOptie } from '../gemeenschappelijk/drone-optie';
   styleUrl: './nieuwemissietoevoegen.css',
   templateUrl: './nieuwemissietoevoegen.html',
 })
-export class Nieuwemissietoevoegen {
+export class Nieuwemissietoevoegen implements OnInit {
+  ngOnInit(): void {
+    this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+  }
   private missieService = inject(Missieservice);
   nummertoegevoegd: number = 0;
   missieForm = new FormGroup({

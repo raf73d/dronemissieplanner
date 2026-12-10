@@ -71,8 +71,8 @@
       <li>
         <strong>{{ missie.id }}: </strong> <strong>{{ missie.naam }}</strong> — {{ missie.locatie }} <small>met {{missie.drone}}</small>
         <span>(Prioriteit: {{ missie.prioriteit }}, Status: {{ missie.status }})</span>
-        <span>Aanmaakdatum: {{missie.aanmaakMissie}}</span>
-        <span>Startdatum: {{missie.startMissie}}</span>
+        <span>Aanmaakdatum: {{missie.aanmaakMissie | date: 'dd-MM-yyyy HH:mm'}}</span>
+        <span>Startdatum: {{missie.startMissie | date: 'dd-MM-yyyy HH:mm'}}</span>
       </li>
     }
   }

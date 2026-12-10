@@ -24,7 +24,6 @@ export class Missieservice {
    // missies : Missie[] =[];
     storagemissies : Missie[] = this.laadmissies();
 
-
   /*voegMissieToe(nieuweMissie:Missie){
     this.missies.push(nieuweMissie)
   }*/
@@ -34,6 +33,27 @@ export class Missieservice {
 
   } 
 
+  private geefMissiesMetStatusBezig(): Missie[]{
+    return this.storagemissies.filter(missie => missie.status === 'bezig');
+  }
+  
+  private geefMissieMetStatusBezigEnTijdsduurOverschreden (limietTijd : number) : Missie[]{
+    const nu = Date.now();
+    return this.geefMissiesMetStatusBezig()
+    .filter(missie => {const startdatum = missie.startMissie;
+                       const startMs =
+                                    startdatum instanceof Date
+                                     ? startdatum.getTime()
+                                     : Date.parse(startdatum);
+           return !Number.isNaN(startMs) && nu - startMs > limietTijd;                          
+    });
+  }
+
+  pasMissiesAanMetOverschredenTijdsduur (limietTijd: number){
+    this.geefMissieMetStatusBezigEnTijdsduurOverschreden(limietTijd)
+    .forEach(missie => missie.status = 'incidentonderzoek');
+    this.bewaarMissies();
+  }
 
 
   private bewaarMissies(): void {

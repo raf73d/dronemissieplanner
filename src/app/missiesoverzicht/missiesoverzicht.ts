@@ -16,6 +16,7 @@ export class Missiesoverzicht implements OnInit{
   missies: Missie[] = [];
   ngOnInit(): void {
     this.missies = this.missieService.laadmissies();
+    this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
   }
   clearactivatie() {
    this.missieService.clearAlles();

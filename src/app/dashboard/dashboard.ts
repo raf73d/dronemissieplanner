@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { DatePipe } from '@angular/common';
 
@@ -8,7 +8,10 @@ import { DatePipe } from '@angular/common';
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
-export class Dashboard {
+export class Dashboard implements OnInit{
+  ngOnInit(): void {
+    this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+  }
   private missieService = inject(Missieservice);
   missies = this.missieService.storagemissies;
 

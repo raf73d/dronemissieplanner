@@ -46,7 +46,14 @@ export class Statuswijzigen {
         missie.drone === this.bekomenMissie.drone
     );
 
-    if (alActieveDroneMissie) {
+    const alIncidentrijkeDroneMissie = alleMissies.find(
+      (missie) =>
+        missie.id !== this.bekomenMissie.id &&
+        missie.status === 'incidentonderzoek' &&
+        missie.drone === this.bekomenMissie.drone
+    );
+
+    if (alActieveDroneMissie || alIncidentrijkeDroneMissie) {
       this.dubbelgebruikboodschap = '🚫drone is al in gebruik! status blijft ongewijzigd.';
       return;
     }
