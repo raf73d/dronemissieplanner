@@ -1,18 +1,44 @@
 <p>dronespecificaties dient nog uitgewerkt te worden.</p>
-<br><br>
+<br /><br />
 <form class="modern-form" [formGroup]="droneForm">
-    <label>Drone: </label>
-   <select id="droneselectfromdroneform" formControlName="drone">
+  <label>Drone: </label>
+  <select id="droneselectfromdroneform" formControlName="drone">
     <option [ngValue]="null" disabled>-- Maak een keuze --</option>
     @for (optie of droneOpties; track optie.waarde) {
       <option [ngValue]="optie.waarde">{{ optie.label }}</option>
     }
   </select>
-     <button class="btn" type="submit" [disabled]="!droneForm.valid" (click)="omgaanMetDroneAanpassing()">selecteren</button>
+  <button
+    class="btn"
+    type="submit"
+    [disabled]="!droneForm.valid"
+    (click)="omgaanMetDroneAanpassing()"
+  >
+    selecteren
+  </button>
 </form>
-<br>
-@if (zichtbaarheid){
-<ul class="modern-list">
-    <li>duurtijd batterij: @if(bekomendrone){{{bekomendrone.duurtijd_batterij}}} min.</li>
-    <li>actief: @if(bekomendrone){{{bekomendrone.actief}}}</li>
-</ul> }
+<br/>
+@if (zichtbaarheid) {
+  <ul class="modern-list">
+    <li>
+      duurtijd batterij:
+      @if (bekomendrone) {
+        {{ bekomendrone.duurtijd_batterij }}
+      }
+      min.
+      <button type="button" class="btn" (click)="duurtijdaannpassen()">duurtijd aanpassen</button>
+      @if (selectiezichtbaarheid) {
+        <form class="modern-form" [formGroup]="duurtijdForm" (ngSubmit)="omgaanMetAanpassingDuurtijd()">
+          <label>duurtijd(min): <input type="number" formControlName="duurtijd" /></label> 
+          <button type="submit" class="btn" [disabled]="!duurtijdForm.valid">aanpassen</button>
+        </form>
+      }
+    </li>
+    <li>
+      actief:
+      @if (bekomendrone) {
+        {{ bekomendrone.actief }}
+      }
+    </li>
+  </ul>
+}

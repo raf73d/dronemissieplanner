@@ -11,9 +11,11 @@ import { DroneSpecificaties } from '../gemeenschappelijk/drone-specificaties';
   templateUrl: './dronespecificaties.html',
 })
 export class Dronespecificaties {
+
   droneservice = inject(Droneservice)
   zichtbaarheid = false;
   bekomendrone: DroneSpecificaties | undefined;
+
   //dronelijst = this.droneservice.laadDroneLijst()
   omgaanMetDroneAanpassing() {
     this.zichtbaarheid = true;
@@ -33,4 +35,36 @@ export class Dronespecificaties {
     { waarde: 'drone6', label: 'drone6' },
     { waarde: 'drone7', label: 'drone7' },
   ]
+
+ selectiezichtbaarheid = false;
+
+  duurtijdaannpassen() {
+  this.selectiezichtbaarheid = true;
+}
+
+duurtijdForm =  new FormGroup({
+    duurtijd: new FormControl<number | null>(null, Validators.required),
+  })
+
+ omgaanMetAanpassingDuurtijd(): void {
+  const geselecteerdeDrone = this.droneForm.controls.drone?.value;
+  const nieuweDuurtijd = Number(this.duurtijdForm.controls.duurtijd?.value);
+
+  if (!geselecteerdeDrone || Number.isNaN(nieuweDuurtijd)) {
+    return;
+  }
+
+  const gevondenDrone = this.droneservice
+    .laadDroneLijst()
+    .find((drone) => drone.naam === geselecteerdeDrone);
+
+  if (!gevondenDrone) {
+    return;
+  }
+
+  gevondenDrone.duurtijd_batterij = nieuweDuurtijd;
+  this.bekomendrone = gevondenDrone;
+  this.droneservice.pasDuurtijdAanVanDrone(this.bekomendrone.naam, nieuweDuurtijd)
+  this.selectiezichtbaarheid = false;
+}
 }
