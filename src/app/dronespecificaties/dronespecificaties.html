@@ -1,13 +1,13 @@
 <p>dronespecificaties dient nog uitgewerkt te worden.</p>
 <br /><br />
 <form class="modern-form" [formGroup]="droneForm">
-  <label>Drone: </label>
+  <label (mouseenter)="duurtijdformweg()">Drone: 
   <select id="droneselectfromdroneform" formControlName="drone">
     <option [ngValue]="null" disabled>-- Maak een keuze --</option>
     @for (optie of droneOpties; track optie.waarde) {
-      <option [ngValue]="optie.waarde">{{ optie.label }}</option>
+      <option [ngValue]="optie.waarde" >{{ optie.label }}</option>
     }
-  </select>
+  </select></label>
   <button
     class="btn"
     type="submit"
@@ -31,7 +31,7 @@
         <form class="modern-form" [formGroup]="duurtijdForm" (ngSubmit)="omgaanMetAanpassingDuurtijd()">
           <label>duurtijd(min): <input type="number" formControlName="duurtijd" /></label> 
           <button type="submit" class="btn" [disabled]="!duurtijdForm.valid">aanpassen</button>
-        </form>
+        </form> <span>{{batterijboodschap}}</span>
       }
     </li>
     <li>

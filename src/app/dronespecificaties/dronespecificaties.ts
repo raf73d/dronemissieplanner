@@ -3,6 +3,7 @@ import { Droneservice } from '../gemeenschappelijk/droneservice';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DroneOptie } from '../gemeenschappelijk/drone-optie';
 import { DroneSpecificaties } from '../gemeenschappelijk/drone-specificaties';
+import { Missieservice } from '../gemeenschappelijk/missieservice';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -11,13 +12,18 @@ import { DroneSpecificaties } from '../gemeenschappelijk/drone-specificaties';
   templateUrl: './dronespecificaties.html',
 })
 export class Dronespecificaties {
-
-  droneservice = inject(Droneservice)
+duurtijdformweg() {
+this.zichtbaarheid = false;
+}
+  batterijboodschap='';
+  missieservice = inject(Missieservice);
+  droneservice = inject(Droneservice);
   zichtbaarheid = false;
   bekomendrone: DroneSpecificaties | undefined;
 
   //dronelijst = this.droneservice.laadDroneLijst()
   omgaanMetDroneAanpassing() {
+    this.batterijboodschap ='';
     this.zichtbaarheid = true;
     this.bekomendrone = this.droneservice.laadDroneLijst().find(drone => drone.naam === this.droneForm.value.drone);
   }
@@ -39,6 +45,7 @@ export class Dronespecificaties {
  selectiezichtbaarheid = false;
 
   duurtijdaannpassen() {
+  this.batterijboodschap='';
   this.selectiezichtbaarheid = true;
 }
 
@@ -46,10 +53,17 @@ duurtijdForm =  new FormGroup({
     duurtijd: new FormControl<number | null>(null, Validators.required),
   })
 
+
  omgaanMetAanpassingDuurtijd(): void {
+
+  this.batterijboodschap = '';
   const geselecteerdeDrone = this.droneForm.controls.drone?.value;
   const nieuweDuurtijd = Number(this.duurtijdForm.controls.duurtijd?.value);
-
+  const gevondenmissie = this.missieservice.storagemissies.find(missie => missie.drone === geselecteerdeDrone && (missie.status === 'bezig' || missie.status === 'incidentonderzoek'));
+   if (gevondenmissie) {
+     this.batterijboodschap = '🚫batterij is niet beschikbaar. Duurtijd blijft ongewijzigd.';
+    return;
+   }
   if (!geselecteerdeDrone || Number.isNaN(nieuweDuurtijd)) {
     return;
   }
