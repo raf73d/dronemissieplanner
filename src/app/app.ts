@@ -1,10 +1,9 @@
 import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
-import { Dashboard } from './dashboard/dashboard';
 import { Missieservice } from './gemeenschappelijk/missieservice';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, Dashboard],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
