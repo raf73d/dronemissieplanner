@@ -23,7 +23,7 @@ export class Filebehandeling {
    this.missies = []; }
     if (wat === 'drones') {
       this.droneService.clearAlles();
-      this.boodschapcleardrones = '🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden'
+     this.boodschapcleardrones = '🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden'
     }
   this.cdr.detectChanges();
 }

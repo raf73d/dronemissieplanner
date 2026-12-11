@@ -17,7 +17,11 @@
       <option [ngValue]="optie.waarde">{{ optie.label }}</option>
     }
   </select>
-  <button class="btn" type="submit" [disabled]="!missieForm.valid">toevoegen</button>
+  <button class="btn" type="submit" [disabled]="!missieForm.valid || checkknop()">toevoegen</button>
 </form>
 
 <!--<p>voorlopige controle: {{nummertoegevoegd}}</p> -->
+  @if (boodschapcleardrones.trim() !=='') {
+ <ul class="modern-list">
+    <li>{{boodschapcleardrones}}</li> </ul>
+ }

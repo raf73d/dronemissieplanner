@@ -66,6 +66,6 @@ export class Droneservice {
 
     clearAlles(){
     localStorage.removeItem(STORAGE_KEY);
-    //this.storagemissies = [];
+
   }
 }

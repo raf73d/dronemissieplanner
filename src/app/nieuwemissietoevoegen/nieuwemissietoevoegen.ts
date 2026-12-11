@@ -4,6 +4,7 @@ import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
 import { DroneOptie } from '../gemeenschappelijk/drone-optie';
+import { Droneservice } from '../gemeenschappelijk/droneservice';
 
 
 
@@ -16,9 +17,13 @@ import { DroneOptie } from '../gemeenschappelijk/drone-optie';
   templateUrl: './nieuwemissietoevoegen.html',
 })
 export class Nieuwemissietoevoegen implements OnInit {
+  droneservice = inject(Droneservice);
   ngOnInit(): void {
-    this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+  if (localStorage.getItem('dronelijst') === null ){
+      this.boodschapcleardrones='🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden';
+    }
   }
+  boodschapcleardrones='';
   private missieService = inject(Missieservice);
   nummertoegevoegd: number = 0;
   missieForm = new FormGroup({
@@ -31,6 +36,7 @@ export class Nieuwemissietoevoegen implements OnInit {
   //status: new FormControl<string | null>(null, Validators.required)
   // missies: Missie[] = [];
   omgaanMetToevoeging() {
+    
     if (this.missieForm.valid) {
       const hoogsteId = this.missieService.storagemissies.length;
       this.nummertoegevoegd += 1;
@@ -68,10 +74,14 @@ export class Nieuwemissietoevoegen implements OnInit {
     { waarde: 'drone6', label: 'drone6' },
     { waarde: 'drone7', label: 'drone7' },
   ]
+
+  checkknop() : boolean {
+    if (this.boodschapcleardrones ==='🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden')
+    return true
+  else return false;
+    
 }
 
 
-function newDate(now: () => number): Date {
-  throw new Error('Function not implemented.');
 }
 
