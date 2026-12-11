@@ -20,8 +20,6 @@ export class Dronespecificaties {
     this.bekomendrone = this.droneservice.laadDroneLijst().find(drone => drone.naam === this.droneForm.value.drone);
   }
 
-
-
   droneForm = new FormGroup({
     drone: new FormControl<string | null>(null, Validators.required),
   })
