@@ -19,19 +19,20 @@ export class Dashboard implements OnInit{
  
 bepaalAchterGrondKleur(missie : Missie) : string{
   const verstrekenTijd = this.missieService.geefVerstrekenTijdMissieMetStatusBezig(missie.id);
-  if (verstrekenTijd >= 2700000) {
-    return '#e03644'; // overschreden / hoog
+  if (verstrekenTijd >= this.missieService.geefbatterijduurinms(missie.id) * 3 / 4) {
+    return '#e03644'; // 3 op 4
   }
-  if (verstrekenTijd >= 1800000) {
-    return '#fff3cd'; // bijna aan limiet / waarschuwing
+  if (verstrekenTijd >= this.missieService.geefbatterijduurinms(missie.id) * 1/2) {
+    return '#fff3cd'; // 1 op 2
   }
-   if (verstrekenTijd >= 900000) {
-    return '#c1c1c2'; 
+   if (verstrekenTijd >= this.missieService.geefbatterijduurinms(missie.id) * 1 / 4) {
+    return '#c1c1c2'; // 1 op 4
   }
   return '#07f78b'; // normaal
 }
   ngOnInit(): void {
-    this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+   // this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
+      this.missieService.pasMissieAanMetOverschredenTijdsduurLimiettijdvanDrone();
     interval(this.reloadIntervalMs)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {

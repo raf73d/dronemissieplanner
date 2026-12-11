@@ -1,5 +1,7 @@
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { Missie } from "./missie";
+import { Dronespecificaties } from "../dronespecificaties/dronespecificaties";
+import { Droneservice } from "./droneservice";
 const STORAGE_KEY = 'missies';
 
 @Injectable({
@@ -9,6 +11,7 @@ const STORAGE_KEY = 'missies';
 
 
 export class Missieservice {
+  droneservice = inject(Droneservice)
   laadmissies(): Missie[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -49,6 +52,26 @@ export class Missieservice {
     });
   }
 
+geefMissieMetStatusBezigEnEigenTijdsduurOverschreden() : Missie[]{
+const nu = Date.now();
+    return this.geefMissiesMetStatusBezig()
+    .filter(missie => {const startdatum = missie.startMissie;
+                       const tijdsduur = this.droneservice.geefDroneMetNaam(missie.drone)?.duurtijd_batterij;
+                       const startMs =
+                                    startdatum instanceof Date
+                                     ? startdatum.getTime()
+                                     : Date.parse(startdatum);
+           return !Number.isNaN(startMs)  && nu - startMs > Number(tijdsduur) * 60 * 1000;                          
+    });
+  }
+
+geefbatterijduurinms(id: number): number {
+  const dronenaam = this.geefMissiesMetStatusBezig().find(missie => missie.id ===id)?.drone;
+  if (dronenaam)
+  return Number(this.droneservice.geefDroneMetNaam(dronenaam)?.duurtijd_batterij) * 60 * 1000;
+  return 60 * 60 * 1000;
+}
+
   geefVerstrekenTijdMissieMetStatusBezig(id: number): number {
   const missie = this.geefMissiesMetStatusBezig().find((m) => m.id === id);
   if (!missie || !missie.startMissie) {
@@ -71,6 +94,13 @@ export class Missieservice {
     this.geefMissieMetStatusBezigEnTijdsduurOverschreden(limietTijd)
     .forEach(missie => missie.status = 'incidentonderzoek');
     this.bewaarMissies();
+  }
+
+  pasMissieAanMetOverschredenTijdsduurLimiettijdvanDrone(){
+    this.geefMissieMetStatusBezigEnEigenTijdsduurOverschreden()
+    .forEach(element => element.status = 'incidentonderzoek');
+      this.bewaarMissies()
+   
   }
 
 

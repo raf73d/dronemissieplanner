@@ -2,7 +2,7 @@ import { Service } from '@angular/core';
 import { DroneSpecificaties } from './drone-specificaties';
 const STORAGE_KEY = 'dronelijst';
 const INITIELE_DRONES: DroneSpecificaties[] = [
-  { naam: 'drone1', duurtijd_batterij: 61 , actief: true},
+  { naam: 'drone1', duurtijd_batterij: 15 , actief: true},
   { naam: 'drone2', duurtijd_batterij: 62 , actief: true},
   { naam: 'drone3', duurtijd_batterij: 63 , actief: true},
   { naam: 'drone4', duurtijd_batterij: 64 , actief: true},
