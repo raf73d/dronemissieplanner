@@ -18,10 +18,5 @@ export class Missiesoverzicht implements OnInit{
     this.missies = this.missieService.laadmissies();
     this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
   }
-  clearactivatie() {
-   this.missieService.clearAlles();
-   this.missieService.storagemissies = [];
-   this.missies = [];
-  this.cdr.detectChanges();
-}
+  
 }

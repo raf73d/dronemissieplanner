@@ -15,6 +15,7 @@ export class Dronespecificaties {
 duurtijdformweg() {
 this.zichtbaarheid = false;
 }
+   boodschapcleardrones='';
   batterijboodschap='';
   missieservice = inject(Missieservice);
   droneservice = inject(Droneservice);
@@ -24,8 +25,12 @@ this.zichtbaarheid = false;
   //dronelijst = this.droneservice.laadDroneLijst()
   omgaanMetDroneAanpassing() {
     this.batterijboodschap ='';
+    this.selectiezichtbaarheid = false;
     this.zichtbaarheid = true;
     this.bekomendrone = this.droneservice.laadDroneLijst().find(drone => drone.naam === this.droneForm.value.drone);
+    if (this.bekomendrone?.duurtijd_batterij == null){
+        this.boodschapcleardrones ='🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden'
+    }
   }
 
   droneForm = new FormGroup({
@@ -81,4 +86,11 @@ duurtijdForm =  new FormGroup({
   this.droneservice.pasDuurtijdAanVanDrone(this.bekomendrone.naam, nieuweDuurtijd)
   this.selectiezichtbaarheid = false;
 }
+
+  checkknop() :boolean{
+   if (this.boodschapcleardrones ==='🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden')
+    return true
+  else return false;
+    
+  }
 }

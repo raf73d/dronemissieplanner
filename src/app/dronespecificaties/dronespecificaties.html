@@ -1,4 +1,4 @@
-<p>dronespecificaties dient nog uitgewerkt te worden.</p>
+
 <br /><br />
 <form class="modern-form" [formGroup]="droneForm">
   <label (mouseenter)="duurtijdformweg()">Drone: 
@@ -26,7 +26,7 @@
         {{ bekomendrone.duurtijd_batterij }}
       }
       min.
-      <button type="button" class="btn" (click)="duurtijdaannpassen()">duurtijd aanpassen</button>
+      <button type="button" class="btn" (click)="duurtijdaannpassen()" [disabled]="checkknop()">duurtijd aanpassen</button>
       @if (selectiezichtbaarheid) {
         <form class="modern-form" [formGroup]="duurtijdForm" (ngSubmit)="omgaanMetAanpassingDuurtijd()">
           <label>duurtijd(min): <input type="number" formControlName="duurtijd" /></label> 
@@ -40,5 +40,9 @@
         {{ bekomendrone.actief }}
       }
     </li>
+    @if (boodschapcleardrones.trim() !=='') {
+
+    <li>{{boodschapcleardrones}}</li>
+ }
   </ul>
 }

@@ -63,4 +63,9 @@ export class Droneservice {
             console.error('Kon drone-lijst niet opslaan in localStorage:', error);
         }
     }
+
+    clearAlles(){
+    localStorage.removeItem(STORAGE_KEY);
+    //this.storagemissies = [];
+  }
 }
