@@ -30,8 +30,9 @@ export class Filebehandeling {
 }
 
 checkknop() : boolean{
- const missieGevonden = this.missieService.storagemissies.find(missie => missie.status === 'bezig');
- if (missieGevonden) {
+ const missieGevondenstatusBezig = this.missieService.storagemissies.find(missie => missie.status === 'bezig');
+ const missieGevondenstatusOnbehandeld = this.missieService.storagemissies.find(missie => missie.status==='onbehandeld');
+ if (missieGevondenstatusBezig || missieGevondenstatusOnbehandeld) {
   return true;
  }
  return false;
