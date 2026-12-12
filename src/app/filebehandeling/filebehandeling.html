@@ -1,11 +1,18 @@
 <p>filebehandeling, dient nog uitgewerkt te worden.</p>
 <p>gegevens schrijven van local storage naar txt-file.</p>
 <p>gegevens schrijven van txt-file naar local storage.</p>
-<button type="button" class="btn" (click)="clearactivatie('missies')">clear  missies localStorage</button>
-<br><br>
+<button type="button" class="btn" (click)="clearactivatie('missies')">
+  clear missies localStorage
+</button>
+<br /><br />
 
-<button type="button" class="btn" (click)="clearactivatie('drones')" [disabled]="checkknop()">clear  drones localStorage</button>
+<button type="button" class="btn" (click)="clearactivatie('drones')" [disabled]="checkknop()">
+  clear drones localStorage
+</button>
 @if (boodschapcleardrones) {
-<ul class="modern-list">
-    <li>{{boodschapcleardrones}}</li>
-</ul> }
+  <ul class="modern-list">
+    <li>{{ boodschapcleardrones }}</li>
+  </ul>
+}
+<br /><br />
+<button type="button" class="btn">inhoud localStorage naar file</button>
