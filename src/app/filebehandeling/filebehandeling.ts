@@ -3,6 +3,7 @@ import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Dronespecificaties } from '../dronespecificaties/dronespecificaties';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
+import { StorageExportService } from '../gemeenschappelijk/storage-export-service';
 
 @Component({
   imports: [],
@@ -11,6 +12,10 @@ import { Droneservice } from '../gemeenschappelijk/droneservice';
   templateUrl: './filebehandeling.html',
 })
 export class Filebehandeling {
+  storageexportservice = inject(StorageExportService)
+storagenaarfile() {
+  this.storageexportservice.exportLocalStorageToJson();
+}
 
   boodschapcleardrones = '';
   constructor(private cdr: ChangeDetectorRef) {}
