@@ -11,6 +11,7 @@ import { Droneservice } from '../gemeenschappelijk/droneservice';
   templateUrl: './filebehandeling.html',
 })
 export class Filebehandeling {
+
   boodschapcleardrones = '';
   constructor(private cdr: ChangeDetectorRef) {}
   missies: Missie[] = [];
@@ -26,5 +27,13 @@ export class Filebehandeling {
      this.boodschapcleardrones = '🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden'
     }
   this.cdr.detectChanges();
+}
+
+checkknop() : boolean{
+ const missieGevonden = this.missieService.storagemissies.find(missie => missie.status === 'bezig');
+ if (missieGevonden) {
+  return true;
+ }
+ return false;
 }
 }

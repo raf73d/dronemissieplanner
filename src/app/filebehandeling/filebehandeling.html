@@ -4,7 +4,7 @@
 <button type="button" class="btn" (click)="clearactivatie('missies')">clear  missies localStorage</button>
 <br><br>
 
-<button type="button" class="btn" (click)="clearactivatie('drones')">clear  drones localStorage</button>
+<button type="button" class="btn" (click)="clearactivatie('drones')" [disabled]="checkknop()">clear  drones localStorage</button>
 @if (boodschapcleardrones) {
 <ul class="modern-list">
     <li>{{boodschapcleardrones}}</li>
