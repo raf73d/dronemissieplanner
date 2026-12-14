@@ -7,8 +7,5 @@ export interface Missie {
     prioriteit:number;
     aanmaakMissie:Date;
     startMissie:Date;
-    stopMissie:Date;
-
-
-    
+    stopMissie:Date;    
 }

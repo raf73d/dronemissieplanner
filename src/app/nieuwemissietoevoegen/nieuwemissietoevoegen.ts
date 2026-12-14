@@ -3,8 +3,9 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
-import { DroneOptie } from '../gemeenschappelijk/drone-optie';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
+import { DRONE_OPTIES, DroneOptie } from '../gemeenschappelijk/drone-optie';
+import { INITIELE_DRONES } from '../gemeenschappelijk/drone-specificaties';
 
 
 
@@ -64,16 +65,8 @@ export class Nieuwemissietoevoegen implements OnInit {
     { waarde: 4, label: 'vier' },
     { waarde: 5, label: 'vijf' },
   ];
-
-  droneOpties: DroneOptie[] = [
-    { waarde: 'drone1', label: 'drone1' },
-    { waarde: 'drone2', label: 'drone2' },
-    { waarde: 'drone3', label: 'drone3' }, 
-    { waarde: 'drone4', label: 'drone4' },
-    { waarde: 'drone5', label: 'drone5' }, 
-    { waarde: 'drone6', label: 'drone6' },
-    { waarde: 'drone7', label: 'drone7' },
-  ]
+    droneOpties: DroneOptie[] = DRONE_OPTIES;
+ 
 
   checkknop() : boolean {
     if (this.boodschapcleardrones ==='🔃 herlaad pagina in browser om beginspecificaties drones binnen te laden')
