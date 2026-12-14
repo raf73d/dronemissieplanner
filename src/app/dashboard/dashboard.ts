@@ -31,7 +31,6 @@ bepaalAchterGrondKleur(missie : Missie) : string{
   return '#07f78b'; // normaal
 }
   ngOnInit(): void {
-   // this.missieService.pasMissiesAanMetOverschredenTijdsduur(3600000);
       this.missieService.pasMissieAanMetOverschredenTijdsduurLimiettijdvanDrone();
     interval(this.reloadIntervalMs)
       .pipe(takeUntilDestroyed(this.destroyRef))

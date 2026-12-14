@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DroneOptie } from '../gemeenschappelijk/drone-optie';
+import { DRONE_OPTIES, DroneOptie } from '../gemeenschappelijk/drone-optie';
 import { DroneSpecificaties } from '../gemeenschappelijk/drone-specificaties';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
 
@@ -36,16 +36,7 @@ this.zichtbaarheid = false;
   droneForm = new FormGroup({
     drone: new FormControl<string | null>(null, Validators.required),
   })
-
-  droneOpties: DroneOptie[] = [
-    { waarde: 'drone1', label: 'drone1' },
-    { waarde: 'drone2', label: 'drone2' },
-    { waarde: 'drone3', label: 'drone3' },
-    { waarde: 'drone4', label: 'drone4' },
-    { waarde: 'drone5', label: 'drone5' },
-    { waarde: 'drone6', label: 'drone6' },
-    { waarde: 'drone7', label: 'drone7' },
-  ]
+droneOpties: DroneOptie[] = DRONE_OPTIES;
 
  selectiezichtbaarheid = false;
 
