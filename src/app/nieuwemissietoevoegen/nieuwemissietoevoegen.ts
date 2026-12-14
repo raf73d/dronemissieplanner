@@ -5,7 +5,6 @@ import { Missieservice } from '../gemeenschappelijk/missieservice';
 import { PRIORITEITSOPTIE, PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
 import { DRONE_OPTIES, DroneOptie } from '../gemeenschappelijk/drone-optie';
-import { INITIELE_DRONES } from '../gemeenschappelijk/drone-specificaties';
 
 
 
@@ -31,11 +30,9 @@ export class Nieuwemissietoevoegen implements OnInit {
     naam: new FormControl('', Validators.required),
     drone: new FormControl<string | null>(null, Validators.required),
     locatie: new FormControl('', Validators.required),
-    // prioriteit:new FormControl('', [Validators.required, Validators.pattern('^[1-5]$')]),
     prioriteit: new FormControl<number | null>(null, Validators.required)
   })
-  //status: new FormControl<string | null>(null, Validators.required)
-  // missies: Missie[] = [];
+  
   omgaanMetToevoeging() {
     
     if (this.missieForm.valid) {
@@ -53,7 +50,7 @@ export class Nieuwemissietoevoegen implements OnInit {
         stopMissie: new Date('9999-12-07T10:00:00')
       };
 
-      // this.missieService.voegMissieToe(nieuweMissie);
+      
       this.missieService.voegMissieToeInStorage(nieuweMissie);
       this.missieForm.reset();
     }
