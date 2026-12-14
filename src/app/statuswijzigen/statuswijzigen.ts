@@ -119,12 +119,4 @@ statusOpties: StatusOptie[] = [];
 }
 
 
-
-/*statusOpties: StatusOptie[] = [
-  // { waarde: 'onbehandeld', label: 'Onbehandeld' },
-  { waarde: 'bezig', label: 'Bezig' },
-  { waarde: 'afgehandeld', label: 'Afgehandeld' },
-  { waarde: 'uitgesteld', label: 'Uitgesteld' }
-];*/
-
 }
