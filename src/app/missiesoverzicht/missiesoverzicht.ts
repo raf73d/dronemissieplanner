@@ -12,7 +12,6 @@ import { DatePipe } from '@angular/common';
 export class Missiesoverzicht implements OnInit{
   constructor(private cdr: ChangeDetectorRef) {}
   private missieService = inject(Missieservice);
- // missies = this.missieService.storagemissies;
   missies: Missie[] = [];
   ngOnInit(): void {
     this.missies = this.missieService.laadmissies();
