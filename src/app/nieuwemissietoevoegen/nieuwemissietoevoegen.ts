@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Missie } from '../gemeenschappelijk/missie';
 import { Missieservice } from '../gemeenschappelijk/missieservice';
-import { PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
+import { PRIORITEITSOPTIE, PrioriteitsOptie } from '../gemeenschappelijk/prioriteitsOptie';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
 import { DRONE_OPTIES, DroneOptie } from '../gemeenschappelijk/drone-optie';
 import { INITIELE_DRONES } from '../gemeenschappelijk/drone-specificaties';
@@ -58,13 +58,8 @@ export class Nieuwemissietoevoegen implements OnInit {
       this.missieForm.reset();
     }
   }
-  prioriteitsOpties: PrioriteitsOptie[] = [
-    { waarde: 1, label: 'één' },
-    { waarde: 2, label: 'twee' },
-    { waarde: 3, label: 'drie' },
-    { waarde: 4, label: 'vier' },
-    { waarde: 5, label: 'vijf' },
-  ];
+  
+    prioriteitsOpties : PrioriteitsOptie[] = PRIORITEITSOPTIE;
     droneOpties: DroneOptie[] = DRONE_OPTIES;
  
 
