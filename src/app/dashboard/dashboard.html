@@ -1,3 +1,11 @@
+<br>
+@if (!(zijnErMissiesMetStatus('uitgesteld')||zijnErMissiesMetStatus('onbehandeld')
+|| zijnErMissiesMetStatus('bezig')||
+zijnErMissiesMetStatus('afgehandeld')||zijnErMissiesMetStatus('incidentonderzoek'))){
+  <span>Er zijn nog geen missies toegevoegd.</span>
+}
+
+
 <h5 [hidden]="!zijnErMissiesMetStatus('uitgesteld')">
   uitgesteld: {{ aantalMissies('uitgesteld') }}{{ test }}
 </h5>
