@@ -19,4 +19,11 @@ isOutletEmpty = true;
   muisovergezweefd5 = false;
   muisovergezweefd6 = false;
   muisovergezweefd7=false;
+
+  get groet(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Goedemorgen';
+    if (hour < 18) return 'Goedemiddag';
+    return 'Goedenavond';
+  }
 }
