@@ -65,7 +65,7 @@ export class Statuswijzigen {
 }
 
   statusForm = new FormGroup({
-    id: new FormControl('', [Validators.required, Validators.min(0), Validators.max(this.missieService.getLengte() - 1)]),
+    id: new FormControl(-1, [Validators.required, Validators.min(0), Validators.max(this.missieService.getLengte() - 1)]),
     status: new FormControl<string | null>(null, Validators.required)
 
   })

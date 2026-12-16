@@ -1,6 +1,30 @@
-<br><br>
+<br /><br />
 <form class="modern-form" [formGroup]="statusForm" (ngSubmit)="omgaanMetStatus()">
-  <label>id: <input type="number" formControlName="id" (change)="verandering()" /></label
+  <label
+    >id:
+    <input
+      type="number"
+      formControlName="id"
+      (change)="verandering()"
+      min="0"
+      [max]="missieService.getLengte() - 1"
+      
+    />
+   @if (missieService.getLengte() > 1) {
+  <small class="text-muted">
+    Geldige waarden: 0 t.e.m. {{ missieService.getLengte() - 1 }}
+  </small>
+} @else if (missieService.getLengte() == 1) {
+  <small class="text-muted">
+    Geldige waarde: 0
+  </small>
+} @else {
+  <small class="text-muted">
+    Er zijn nog geen missies toegevoegd.
+  </small>
+}
+
+    </label
   >
   <label>status: </label>
   <select id="statusselect" formControlName="status">
@@ -13,10 +37,17 @@
 </form>
 <br />
 @if (bekomenMissie.id != 999) {
-<ul class="modern-list"><li>
-    <strong>{{ bekomenMissie.id }}: {{ bekomenMissie.naam }}  — {{bekomenMissie.locatie}}</strong> <small>met {{bekomenMissie.drone}}</small>/ status:
-    {{ bekomenMissie.status }}
-  </li>
-  @if (dubbelgebruikboodschap){
-  <li id="fout">{{dubbelgebruikboodschap}}</li>}
-</ul>}
+  <ul class="modern-list">
+    <li>
+      <strong
+        >{{ bekomenMissie.id }}: {{ bekomenMissie.naam }} — {{ bekomenMissie.locatie }}</strong
+      >
+      <small>met {{ bekomenMissie.drone }}</small
+      >/ status:
+      {{ bekomenMissie.status }}
+    </li>
+    @if (dubbelgebruikboodschap) {
+      <li id="fout">{{ dubbelgebruikboodschap }}</li>
+    }
+  </ul>
+}
