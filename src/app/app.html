@@ -38,19 +38,27 @@
   [style.font-weight]="muisovergezweefd5 ? 'bold' : 'normal'"
   >Dronespecificaties</a
 >
- &nbsp;
+&nbsp;
 <a
   routerLink="/filterfunctie"
   (mouseenter)="muisovergezweefd6 = true"
   (mouseleave)="muisovergezweefd6 = false"
   [style.font-weight]="muisovergezweefd6 ? 'bold' : 'normal'"
-  >Filterfunctie</a>
-  &nbsp;
+  >Filterfunctie</a
+>
+&nbsp;
 <a
   routerLink="/filebehandeling"
   (mouseenter)="muisovergezweefd7 = true"
   (mouseleave)="muisovergezweefd7 = false"
   [style.font-weight]="muisovergezweefd7 ? 'bold' : 'normal'"
-  >File- en geheugenbehandeling</a>
-<br /><br />
-<router-outlet></router-outlet>
+  >File- en geheugenbehandeling</a
+>
+
+@if (isOutletEmpty) {
+  <ul class="modern-list">
+    <li>🏠 Welkom op het hoofdscherm! Kies een onderdeel in het menu.</li>
+  </ul>
+}
+
+<router-outlet (activate)="isOutletEmpty = false" (deactivate)="isOutletEmpty = true" />

@@ -9,9 +9,9 @@ import { Missieservice } from './gemeenschappelijk/missieservice';
   templateUrl: './app.html',
 })
 export class App {
+isOutletEmpty = true;
 
-
-  protected readonly title = signal('dronemissieplanner');
+  //protected readonly title = signal('dronemissieplanner');
   muisovergezweefd1 = false;
   muisovergezweefd2 = false;
   muisovergezweefd3 = false;
