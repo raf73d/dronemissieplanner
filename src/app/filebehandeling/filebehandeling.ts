@@ -4,9 +4,10 @@ import { Missie } from '../gemeenschappelijk/missie';
 import { Dronespecificaties } from '../dronespecificaties/dronespecificaties';
 import { Droneservice } from '../gemeenschappelijk/droneservice';
 import { StorageExportService } from '../gemeenschappelijk/storage-export-service';
+import { Filterfunctie } from '../filterfunctie/filterfunctie';
 
 @Component({
-  imports: [],
+  imports: [Filterfunctie],
   selector: 'app-filebehandeling',
   styleUrl: './filebehandeling.css',
   templateUrl: './filebehandeling.html',
